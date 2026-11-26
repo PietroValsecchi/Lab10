@@ -8,16 +8,19 @@ class Model:
         self._nodes = None
         self._edges = None
         self.G = nx.Graph()
+        self._filiali = DAO.get_filiale(self)
+        self._bonifici = DAO.get_bonifico(self)
+        self._banche = DAO.get_banca(self)
 
     def costruisci_grafo(self, threshold):
         """
         Costruisce il grafo (self.G) inserendo tutte le Filiali (i nodi) presenti e filtrando i Collegamenti con
         importo medio per bonifico >= threshold (euro)
         """
-
-        for f in DAO.get_filiale(self):
-            if f["id"] is not None:
-                self.G.add_node(f["id"])
+        self.G.clear()
+        for f in self._filiali.values():
+            if f.id is not None:
+                self.G.add_node(f.id)
         edges = self.get_all_edges()
         for origine, destinazione, dati in edges:
             if dati["weight"] >= threshold:
@@ -31,11 +34,8 @@ class Model:
         Restituisce il numero di Collegamenti (edges) del grafo
         :return: numero di edges del grafo
         """
-        num_edges = 0
-        edge = self.get_all_edges()
-        for e in edge:
-            num_edges += 1
-        return num_edges
+        return self.G.number_of_edges()
+
 
 
 
@@ -44,9 +44,7 @@ class Model:
         Restituisce il numero di Filiali (nodi) del grafo
         :return: numero di nodi del grafo
         """
-        for f in DAO.get_filiale(self):
-            if f["id"] is not None:
-                self.G.add_node(f["id"])
+
         return self.G.number_of_nodes()
 
 
@@ -55,17 +53,18 @@ class Model:
         Restituisce tutti i Collegamenti (gli edges) con i corrispondenti pesi
         :return: gli edges del grafo con gli attributi (il weight)
         """
+
         g = Graph()
         valore= {}
-        for b in DAO.get_bonifico(self):
-            origine = b["id_filiale_origine"]
-            destinazione = b["id_filiale_destinazione"]
+        for b in self._bonifici.values():
+            origine = b.id_filiale_origine
+            destinazione = b.id_filiale_destinazione
             if origine is not None:
                 if destinazione is not None:
                     transazione = tuple(sorted((origine, destinazione)))
                     if transazione not in valore:
                         valore[transazione] = []
-                    valore[transazione].append(b["importo"])
+                    valore[transazione].append(b.importo)
         for transazione, importo in valore.items():
             media = sum(importo) / len(importo)
             g.add_edge(transazione[0], transazione[1], weight=media)

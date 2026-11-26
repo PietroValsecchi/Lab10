@@ -35,7 +35,7 @@ class View:
                                       on_click=self.controller.mostra_collegamenti)
 
         # Visualizzazione mediante ListView
-        self.lista_visualizzazione = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=True)
+        self.lista_visualizzazione = ft.ListView(expand=1, spacing=10, padding=20, scroll=ft.ScrollMode.AUTO)
 
         # --- Toggle Tema ---
         self.toggle_cambia_tema = ft.Switch(label="Tema scuro", value=True, on_change=self.cambia_tema)

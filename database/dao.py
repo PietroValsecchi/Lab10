@@ -15,7 +15,7 @@ class DAO:
             print("Database non trovato")
             return None
         else:
-            cursor = cnx.cursor()
+            cursor = cnx.cursor(dictionary=True)
             query = """SELECT *
                        FROM banca
                     """
@@ -46,7 +46,7 @@ class DAO:
             print("Database non trovato")
             return None
         else:
-            cursor = cnx.cursor()
+            cursor = cnx.cursor(dictionary=True)
             query = """SELECT *
                        FROM filiale
                     """
@@ -80,7 +80,7 @@ class DAO:
             print("Database non trovato")
             return None
         else:
-            cursor = cnx.cursor()
+            cursor = cnx.cursor(dictionary=True)
             query = """SELECT *
                        FROM bonifico
                     """
