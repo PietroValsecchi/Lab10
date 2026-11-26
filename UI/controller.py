@@ -37,6 +37,7 @@ class Controller:
                 n+=1
 
             self._view.page.update()
+
         except ValueError:
             self._alert.show_alert("❌ Inserire un valore numerico valido!")
 

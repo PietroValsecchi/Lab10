@@ -73,6 +73,7 @@ class DAO:
 
             return result
 
+
     def get_bonifico(self):
         cnx = DBConnect.get_connection()
         result = {}

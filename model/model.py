@@ -44,7 +44,6 @@ class Model:
         Restituisce il numero di Filiali (nodi) del grafo
         :return: numero di nodi del grafo
         """
-
         return self.G.number_of_nodes()
 
 
@@ -53,7 +52,6 @@ class Model:
         Restituisce tutti i Collegamenti (gli edges) con i corrispondenti pesi
         :return: gli edges del grafo con gli attributi (il weight)
         """
-
         g = Graph()
         valore= {}
         for b in self._bonifici.values():
